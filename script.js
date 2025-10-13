@@ -1,44 +1,19 @@
-    document.getElementById("contactForm").addEventListener("submit", function (e) {
-    e.preventDefault();
+// General site JS
+document.addEventListener('DOMContentLoaded', ()=>{
+  // Year in footer
+  const y = document.getElementById('year');
+  if(y) y.textContent = new Date().getFullYear();
 
-    let valid = true;
-
-
-    document.querySelectorAll(".error").forEach(err => err.textContent = "");
-    document.getElementById("success").hidden = true;
-
-  
-    const name = document.getElementById("name");
-    if (name.value.trim().length < 2 || name.value.trim().length > 40) {
-      document.getElementById("err-name").textContent = "Name must be between 2 and 40 characters.";
-      valid = false;
-    }
-
-    const email = document.getElementById("email");
-    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
-    if (!emailPattern.test(email.value.trim())) {
-      document.getElementById("err-email").textContent = "Enter a valid email address.";
-      valid = false;
-    }
-
-    const message = document.getElementById("message");
-    if (message.value.trim().length < 10) {
-      document.getElementById("err-message").textContent = "Message must be at least 10 characters.";
-      valid = false;
-    }
-
-    const agree = document.getElementById("agree");
-    if (!agree.checked) {
-      document.getElementById("err-agree").textContent = "You must agree to the terms.";
-      valid = false;
-    }
-
-    if (valid) {
-      document.getElementById("success").hidden = false;
-      this.reset();
-    }
-      });
-
-
-
-      
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const code = document.querySelector(btn.dataset.clip)?.innerText || '';
+      try{
+        await navigator.clipboard.writeText(code);
+        const txt = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(()=>btn.textContent = txt, 1200);
+      }catch(_){}
+    });
+  });
+});
